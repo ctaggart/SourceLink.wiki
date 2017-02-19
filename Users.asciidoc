@@ -1,0 +1,1 @@
+As of 2017-02, SourceLink v1 has 140,000 downloads of [SourceLink.Fake](https://www.nuget.org/packages/SourceLink.Fake).
