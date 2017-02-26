@@ -1,51 +1,65 @@
 # SourceLink: Source Code On Demand
 
-SourceLink allows library users to download on demand the exact version of the source files that were used to build the library or application while debugging from Visual Studio or another Windows debugger. The debuggers use [srcsrv.dll](http://msdn.microsoft.com/en-us/library/windows/hardware/ff558791.aspx) to retrieve the source code. "Because the source code for a module can change between versions and over the course of years, it is important to look at the source code as it existed when the version of the module in question was built." SourceLink enables the source control management (SCM) system to be the [source server](http://msdn.microsoft.com/en-us/library/windows/desktop/ms680641.aspx) by indexing the `pdb` files with `https` links to the SCM. Access to the source code is controlled by the SCM.
+SourceLink v2 has been designed as a set of [DotNet command-line interface extensions](https://docs.microsoft.com/en-us/dotnet/articles/core/tools/extensibility#per-project-based-extensibility) that are wrapped by a set of [MSBuild packages](https://docs.microsoft.com/en-us/nuget/create-packages/creating-a-package#including-msbuild-props-and-targets-in-a-package).
 
-## For Library Authors
-Install [SourceLink.exe](https://chocolatey.org/packages/SourceLink) via chocolatey.
-
-```
-choco install SourceLink
-```
-
-If you use FAKE for .NET builds, [SourceLink.Fake](fake.html) can be used. If you use TFS, you can use SourceLink.exe or [SourceLink.Tfs](tfs.html) which allows FAKE to be used from TFS 2013 and Visual Studio Online.
-
-![](https://cloud.githubusercontent.com/assets/80104/8490526/75457d5e-20df-11e5-90db-1e7da20e1991.png)
-
-You can see a list of available commands simply by running `SourceLink.exe`.
-
-![](https://cloud.githubusercontent.com/assets/80104/8490543/c9c598a0-20df-11e5-997a-bafc4dc54499.png)
-
-The `index` command is the one that will create the index and put it in the pdb file.
-
-![](https://cloud.githubusercontent.com/assets/80104/8490561/f873cee2-20df-11e5-95ee-b64d96418c93.png)
-
-An example is [source indexing FSharp.Core.pdb](https://github.com/Microsoft/visualfsharp/issues/294#issuecomment-117922233):
+The compilers shipping with Visual Studio 2017 and with the DotNet SDKs support a new `/sourcelink` option. Here is the help for the latest C# compiler:
 
 ```
-SourceLink.exe index `
--pr ./src/fsharp/FSharp.Core/FSharp.Core.fsproj `
--pp Configuration Release `
--u 'https://raw.githubusercontent.com/Microsoft/visualfsharp/{0}/%var2%'
+/sourcelink:<file>            Source link info to embed into Portable PDB.
 ```
 
-The pdb files can be distributed with the NuGet library, with your web app, app, or put in a symbol server. Ideally, all open source NuGet libraries in the NuGet Gallery would contain source indexed pdb files.
+SourceLink version 1 automates [source indexing](http://msdn.microsoft.com/en-us/library/windows/hardware/ff556898.aspx) for Windows PDB files. It enables the source control management system to be the [source server](http://msdn.microsoft.com/en-us/library/windows/desktop/ms680641.aspx) by updating the pdb files with a source index of https links to the SCM. Access to the source code is controlled by the SCM.
 
-## For Library Users
+## Version 2
+Please see the [readme](https://github.com/ctaggart/SourceLink) for a brief introduction to version 2.
 
-You need to [enable source server support in Visual Studio](visualstudio.html) or other app.
+  The first tools to highlight is `dotnet
 
-### Demo: Source Code Downloads when Debugging
+### dotnet-sourcelink
+[![dotnet-sourcelink NuGet Status](http://img.shields.io/nuget/v/dotnet-sourcelink.svg?style=flat)](https://www.nuget.org/packages/dotnet-sourcelink/) dotnet-sourcelink is the first one to hightlight. It is a DotNet CLI extension that can be used to test the Portable PDB to ensure that the source link works. It can be installed, simply by adding a reference in your project file.
+``` xml
+<DotNetCliToolReference Include="dotnet-sourcelink-git" Version="2.0.0-*" />
+```
+You can then run `dotnet sourcelink` in the project directory to view the options:
+```
+PS C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1> dotnet sourcelink
+SourceLink 2.0.0-b364
+Source Code On Demand
 
-When the libraries are source indexed, you can step directly into the source code. It is downloaded on demand.
+Usage:  [options] [command]
 
-<iframe width="700" height="450" src="https://www.youtube.com/embed/k_jeSP_rMp8?rel=0" frameborder="0" allowfullscreen></iframe>
+Options:
+  -h|--help  Show help information
 
-### Demo: Go To Source during Design Time
+Commands:
+  print-documents  print the documents stored in the Portable PDB file
+  print-json       print the Source Link JSON stored in the Portable PDB file
+  print-urls       print the URLs for each document based on the Source Link JSON
+  test             test each URL and verify that the checksums from the Portable PDB match
+```
+```
+PS C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1> dotnet sourcelink print-documents "obj\Debug\netstandard1.4\ClassLibrary1.pdb"
+4dceb9b1cc934a16f10e766eab0497ef1d18fde0 sha1 csharp C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1\Class1.cs
 
-Visual F# Power Tools 1.8 added [Navigate to Source](http://fsprojects.github.io/VisualFSharpPowerTools/navigatetosource.html) so that you can hit F12 and view the source code during design time! It uses source indexed pdb files with [SourceLink.SymbolStore](https://www.nuget.org/packages/SourceLink.SymbolStore/).
+PS C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1> dotnet sourcelink print-json "obj\Debug\netstandard1.4\ClassLibrary1.pdb"
+{"documents":{"C:\\Users\\camer\\cs\\sourcelink-test\\*":"https://raw.githubusercontent.com/stffabi/sourcelink-test/3c004102c7a0784c38007e48a0bedfb91a9339e4/*"}}
 
-[![](https://cloud.githubusercontent.com/assets/80104/8491836/cb10f2da-20f4-11e5-8def-b53eb5b1a3c8.png)](https://twitter.com/ploeh/status/614328824969490432)
+PS C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1> dotnet sourcelink print-urls "obj\Debug\netstandard1.4\ClassLibrary1.pdb"
+4dceb9b1cc934a16f10e766eab0497ef1d18fde0 sha1 csharp C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1\Class1.cs
+https://raw.githubusercontent.com/stffabi/sourcelink-test/3c004102c7a0784c38007e48a0bedfb91a9339e4/src/ClassLibrary1/Class1.cs
 
-<iframe title="YouTube video player" width="700" height="450" src="https://www.youtube.com/embed/5n3TUqMiysk?rel=0" frameborder="0" allowfullscreen></iframe>
+PS C:\Users\camer\cs\sourcelink-test\src\ClassLibrary1> dotnet sourcelink test "obj\Debug\netstandard1.4\ClassLibrary1.pdb"
+sourcelink test passed
+```
+
+## Version 1
+
+SourceLink v1 is distributed a couple of ways:
+
+[![SourceLink.Fake NuGet Status](http://img.shields.io/nuget/v/SourceLink.Fake.svg?style=flat)](https://www.nuget.org/packages/SourceLink.Fake/) [SourceLink.Fake](https://github.com/ctaggart/SourceLink/wiki/FAKE) is a component for the FAKE - F# Make
+
+[![SourceLink.exe NuGet Status](http://img.shields.io/nuget/v/SourceLink.svg?style=flat)](https://www.nuget.org/packages/SourceLink/) [SourceLink.exe](https://github.com/ctaggart/SourceLink/wiki/SourceLink.exe) is an executable that may be installed using Chocolatey 
+
+SourceLink v1 info can be found here:
+* [FAKE](https://raw.githubusercontent.com/stffabi/sourcelink-test/3c004102c7a0784c38007e48a0bedfb91a9339e4/src/ClassLibrary1/Class1.cs)
+* [SourceLink.exe](https://github.com/ctaggart/SourceLink/wiki/FAKE)
