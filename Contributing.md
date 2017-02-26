@@ -1,2 +1,9 @@
 SourceLink v2 has been designed in a modular way, so that hopefully it is easy to extend and contribute to. It will be submitted to [join the .NET Foundation](https://github.com/ctaggart/SourceLink/issues/138) in hopes of becoming more widely adopted and contributed to.
 
+SourceLink v1 source indexing code was ported to C# for [GitLink](https://github.com/GitTools/GitLink) and then it was forked to be [PdbGit](https://github.com/AArnott/PdbGit). Those two are merging back. For source linking, all of that critical functionality has been baked into the C#/VB/F# compilers and System.Reflection.Metadata. Things have changed significantly and I'm hoping this time, we can work together more. There has already been some good collaboration. [LibGit2Sharp.Portable](https://www.nuget.org/packages/LibGit2Sharp.Portable/) was published by the PdbGit author so that [dotnet-sourelink-git](https://www.nuget.org/packages/dotnet-sourcelink-git) would work.
+
+I'm hoping additional tools and providers can be created following the same rought pattern. Ideas:
+* SourceLink.Create.Bitbucket
+* SourceLink.Create.VisualStudioTeamServices
+* dotnet-sourcelink-svn
+* dotnet-sourcelink-tfvc
