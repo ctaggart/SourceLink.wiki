@@ -5,6 +5,7 @@ Here are some related issues that could use assistance.
 * [nuget #4142](https://github.com/NuGet/Home/issues/4142) msbuild /t:Pack always creates seperate symbols package #4142
 * [roslyn #15206](https://github.com/dotnet/roslyn/pull/15206) include portable pdb in nupkg
 * [roslyn #3](https://github.com/dotnet/roslyn/issues/3) Add symbol files(.pdb/source) to NuGet packages
+* [aspnet/universe #131](https://github.com/aspnet/Universe/issues/131) Source Index and pack .pdb files into regular .nupkg
 
 ## Design
 SourceLink v2 has been designed in a modular way, so that hopefully it is easy to extend and contribute to. It is a set of [DotNet command-line interface extensions](https://docs.microsoft.com/en-us/dotnet/articles/core/tools/extensibility#per-project-based-extensibility) that are wrapped by a set of [MSBuild packages](https://docs.microsoft.com/en-us/nuget/create-packages/creating-a-package#including-msbuild-props-and-targets-in-a-package). It will be submitted to [join the .NET Foundation](https://github.com/ctaggart/SourceLink/issues/138) in hopes of becoming more widely adopted and contributed to.
