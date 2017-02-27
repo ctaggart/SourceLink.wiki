@@ -1,3 +1,5 @@
+This page documents Source Server Support, which is for SourceLink v1.
+
 # Enable Source Server Support in Visual Studio
 
 You just need to check the `Enable source server support` in Debugging > Options.
