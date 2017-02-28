@@ -16,7 +16,7 @@ init:
   - git config --global core.autocrlf input
 ```
 
-Another approach is to default your line endings to `lf`. This only works when `core.autocrlf` is unset. If the build server has `core.autocrlf=true`, this does not work. If you would like to try this approach, you can set `eol=lf` for the source files types in `.gitattributes`:
+Another approach is to default your line endings to `lf`. This only works when `core.autocrlf` is unset. If the build server has `core.autocrlf=true`, this does not work. If you would like to try this approach, you can set `eol=lf` for the source files in `.gitattributes`:
 ```
     *.cs eol=lf
     *.fs eol=lf
