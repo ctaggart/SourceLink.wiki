@@ -4,7 +4,7 @@ I would like to see this more of a community effort. I would like to [make this 
 Here are some related issues that could use assistance.
 * ~~[roslyn #12759](https://github.com/dotnet/roslyn/issues/12759) (Portable) Source Link~~
 * [nuget #1696](https://github.com/NuGet/Home/issues/1696) Proposal for better symbol handling
-* [nuget #4142](https://github.com/NuGet/Home/issues/4142) msbuild /t:Pack always creates seperate symbols package #4142
+* ~~[nuget #4142](https://github.com/NuGet/Home/issues/4142) msbuild /t:Pack always creates seperate symbols package~~
 * [roslyn #15206](https://github.com/dotnet/roslyn/pull/15206) include portable pdb in nupkg
 * [roslyn #3](https://github.com/dotnet/roslyn/issues/3) Add symbol files(.pdb/source) to NuGet packages
 * [aspnet/universe #131](https://github.com/aspnet/Universe/issues/131) Source Index and pack .pdb files into regular .nupkg
