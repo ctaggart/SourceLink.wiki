@@ -1,6 +1,8 @@
+I would like to see this more of a community effort. I would like to [make this project a .NET Foundation project](https://github.com/ctaggart/SourceLink/issues/138). If you can help make that happen, please let me know. I welcome new contributors.
+
 ## Issues
 Here are some related issues that could use assistance.
-* [roslyn #12759](https://github.com/dotnet/roslyn/issues/12759) (Portable) Source Link
+* ~~[roslyn #12759](https://github.com/dotnet/roslyn/issues/12759) (Portable) Source Link~~
 * [nuget #1696](https://github.com/NuGet/Home/issues/1696) Proposal for better symbol handling
 * [nuget #4142](https://github.com/NuGet/Home/issues/4142) msbuild /t:Pack always creates seperate symbols package #4142
 * [roslyn #15206](https://github.com/dotnet/roslyn/pull/15206) include portable pdb in nupkg
