@@ -1,5 +1,7 @@
-### 2.0.0 _ under construction
-  * [#121](https://github.com/ctaggart/SourceLink/issues/121) support for .NET Core and Portable PDB files
+### 2.0.0 _ 2017-03 support for MSBuild 15, .NET Core, and Portable PDB files
+  * [2.0.0 issues](https://github.com/ctaggart/SourceLink/milestone/16?closed=1)
+  * [2.0.1 issues](https://github.com/ctaggart/SourceLink/milestone/17?closed=1)
+  * [2.0.2 issues](https://github.com/ctaggart/SourceLink/milestone/18?closed=1)
 
 ### 1.1.0 _ 2015-08
   * [#102](https://github.com/ctaggart/SourceLink/issues/102) support Visual Studio 2015 C# pdb files
