@@ -7,7 +7,7 @@ Compiling files with `crlf` (carriage return, line feed) line endings will not w
 
 ### Use core.autocrlf=input
 ```
-git clone https://github.com/octokit/octokit.net.git -c core.autocrlf=input
+git clone https://github.com/ctaggart/sourcelink-test.git -c core.autocrlf=input
 ```
 
 On Windows build servers like AppVeyor, you can configure it before a clone is done. The recommended approach for [for AppVeyor](https://github.com/fsprojects/ProjectScaffold/blob/master/appveyor.yml#L1-L2) shows:
