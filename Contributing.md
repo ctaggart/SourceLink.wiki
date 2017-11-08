@@ -23,8 +23,19 @@ I'm hoping additional tools and providers can be created following the same roug
 * dotnet-sourcelink-tfvc
 
 #### TFS
-It would be great to see TFS and Visual Studio Online support. Back when I was working with TFS 2013, the compatible URL was:
+It would be great to see TFS and Visual Studio Online support.
+
+TFS 2013 example:
 ```
 "$tfs/_api/_versioncontrol/itemContent?repositoryId=$repo&path=%var2&version=GC{0}&contentOnly=false&__v=5"
 ```
+VSTS example with predefined VSTS variables:
+```
+$(System.TeamFoundationCollectionUri)/$(System.TeamProjectId)/_api/_versioncontrol/itemContent?repositoryId=$(Build.Repository.Id)&path={{URL_ENCODED_FILE_PATH}}&version=GC$(Build.SourceVersion)&contentOnly=true&__v=5
+```
 
+Note that the `contentOnly` query parameter decides whether to just view the raw file or trigger a download.
+```
+contentOnly=true -> raw file view
+contentOnly=false -> trigger browser download prompt
+```
