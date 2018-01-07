@@ -78,8 +78,6 @@ It is on a $56/mo plan that my Microsoft .NET MVP covers. :)
 
 ![](https://cloud.githubusercontent.com/assets/80104/8506413/9a9dd964-21c7-11e5-9346-c94110cb1ddd.png)
 
-My hope is that AppVeyor and other companies will add this as a Source Service similar to AppVeyor's awesome [NuGet Service](http://www.appveyor.com/docs/nuget). My company would gladly pay a bit extra for this instead of hosting it ourselves.
-
 To source index with the proxy, just change the url to be:
 
     'https://sourcelink.azurewebsites.net/Company/PrivateRepo/{0}/%var2%'
@@ -98,11 +96,13 @@ You may verify that the pdb files are source indexed and you are able to downloa
 SourceLink.exe checksums --pdb bin/Your.pdb --check --username ctaggart --password n0tr3al
 ```
 
-If hou have GitHub [Two-Factor Authentication](https://help.github.com/articles/about-two-factor-authentication/) enabled, just use a [personal access token](https://help.github.com/articles/creating-an-access-token-for-command-line-use/) for `--username`:
+If you have GitHub [Two-Factor Authentication](https://help.github.com/articles/about-two-factor-authentication/) enabled, just use a [personal access token](https://help.github.com/articles/creating-an-access-token-for-command-line-use/) for `--username`:
 
 ```
 SourceLink.exe checksums --pdb bin/Your.pdb --check --username 6d2e65d6bdaeb91249a024e9201d845b5ef0beb3
 ```
+
+# FAKE
 
 [SourceLink.Fake](http://www.nuget.org/packages/SourceLink.Fake) is a tools only NuGet package that is an add-on for [FAKE - F# Make](http://fsharp.github.io/FAKE/). It is used by a lot of projects using FAKE and is includes as part of [ProjectScaffold](http://fsprojects.github.io/ProjectScaffold/). Here is the  target in its `build.fsx`:
 
