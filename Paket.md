@@ -11,7 +11,7 @@ nuget SourceLink.Create.CommandLine copy_local: true
 ```
 Add the reference in `paket.references` for any project that you want to enable source link for.
 
-If you want to be able to run `dotnet sourcelink test` you also need to [add this](https://github.com/fsprojects/Argu/blob/10b0b1ba251eb340335633e5ff2a965ec6e50319/paket.dependencies#L14):
+If you want to be able to run `dotnet sourcelink test`, you also need to [add this](https://github.com/fsprojects/Argu/blob/10b0b1ba251eb340335633e5ff2a965ec6e50319/paket.dependencies#L14):
 ```
 clitool dotnet-sourcelink framework: netcoreapp2.0
 ```
