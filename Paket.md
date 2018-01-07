@@ -1,6 +1,6 @@
 Here is how to use [Paket](https://fsprojects.github.io/Paket/) as your dependency manager with SourceLink.
 
-Instead of this PackageReference:
+Instead of this `PackageReference`:
 ``` xml
 <PackageReference Include="SourceLink.Create.CommandLine" Version="2.7.4" PrivateAssets="All" />
 ```
