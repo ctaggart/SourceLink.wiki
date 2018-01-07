@@ -1,3 +1,8 @@
+Both the Visual Studio debugger as of 15.4 2017-10 and the and `dotnet sourcelink test` as of 2.7.3 2017-12 tooling [now support](https://github.com/ctaggart/SourceLink/releases/tag/2.7.3) checking different line endings, so this very common problem is much less so.
+
+
+***
+
 The source files downloaded from the source code repository must match exactly what was compiled. This includes the line endings. The checksums of the files that the compiler uses are stored in the `pdb`. A `.gitattributes` file should be used and when it is, line endings stored in git will always be `lf` (line feed).
 
 SourceLink v2 will automatically change your line ending to `lf` if that makes the checksums match. This option can be turned off by settings the MSBuild property `SourceLinkNoAutoLF` to `true`.
@@ -25,22 +30,9 @@ You will also need to [normalize your line endings](http://stackoverflow.com/a/1
 
 # Build Environments
 
-The MSBuild targets like [SourceLink.Create.GitHub.targets](https://github.com/ctaggart/SourceLink/blob/v2/SourceLink.Create.GitHub/SourceLink.Create.GitHub.targets) are only enabled by default to run on build environments that set either the `CI` or `BUILD_NUMBER` environment variables. This cover AppVeyor, Travis CI, Jenkins, TeamCity, and probably more. They simply set the `SourceLinkCreate` property to true. If it is set to true, your debug type must still be portable or embedded.
-
-SourceLink.Create.GitHub will attempt to fix the line endings automatically, but SourceLink.Create.CommandLine will not. Either way, it is best to configure [line endings](https://github.com/ctaggart/SourceLink/wiki/Line-Endings). Here is how to do it each build environment.
-
 ## AppVeyor
 In `appveyor.yml`:
 ```
 init:
   - git config --global core.autocrlf input
 ```
-
-## Travis CI
-It is Linux, so you probably don't need to change anything.
-
-## Jenkins
-to be determined, please update me
-
-## TeamCity
-to be determined, please update me
