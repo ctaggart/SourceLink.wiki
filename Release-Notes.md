@@ -1,3 +1,5 @@
+See https://github.com/ctaggart/SourceLink/releases for more recent versions.
+
 ### 2.0.0 _ 2017-03 Enables source link support
   * support for MSBuild 15, .NET Core, and Portable PDB files
   * [2.0.0 issues](https://github.com/ctaggart/SourceLink/milestone/16?closed=1)
