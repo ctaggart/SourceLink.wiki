@@ -20,6 +20,6 @@ The `framework` isn't required, but it prevents paket from pulling in all of the
 ## Embedding Paket Files
 
 If you are using `SourceLink.Create.CommandLine` and [Paket](https://fsprojects.github.io/Paket/)'s support for including source code that is not in your repository, you can embed those files in the pdb with:
-``` xml
-<PackageReference Include="SourceLink.Embed.PaketFiles" Version="2.7.4" PrivateAssets="all" />
+```
+nuget SourceLink.Embed.PaketFiles copy_local: true
 ```
