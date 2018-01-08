@@ -49,3 +49,7 @@ See https://github.com/ctaggart/SourceLink/releases for more recent versions.
   * [SourceLink.Build](http://www.nuget.org/packages/SourceLink.Build)
   * SourceLink distributed using NuGet 2.5 MSBuild Targets
   * verify Git checksums using [LibGit2Sharp](http://libgit2.github.com/)
+
+# Forks
+
+SourceLink v1 source indexing code was ported to C# for [GitLink](https://github.com/GitTools/GitLink) and then it was forked to be [PdbGit](https://github.com/AArnott/PdbGit). Those two are merging back. For source linking, all of that critical functionality has been baked into the C#/VB/F# compilers and System.Reflection.Metadata. Things have changed significantly and I'm hoping this time, we can work together more. There has already been some good collaboration. [LibGit2Sharp.Portable](https://www.nuget.org/packages/LibGit2Sharp.Portable/) was published by the PdbGit author so that [dotnet-sourelink-git](https://www.nuget.org/packages/dotnet-sourcelink-git) would work.
