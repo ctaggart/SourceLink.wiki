@@ -1,3 +1,4 @@
+ * 2018-08-27 [Introducing Source Code Link for NuGet packages](https://blog.nuget.org/20180827/Introducing-Source-Code-Link-for-NuGet-packages.html) by Maxime Rouiller
  * 2018-08-25 [Adding SourceLink to your .NET Core Library](https://carlos.mendible.com/2018/08/25/adding-sourcelink-to-your-net-core-library/) by Carlos Mendible
 
 [@cmr0n](https://twitter.com/cmr0n) has many [blog posts tagged with SourceLink](http://blog.ctaggart.com/search/label/SourceLink). Some highlights:
