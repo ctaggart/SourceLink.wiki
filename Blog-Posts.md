@@ -1,3 +1,5 @@
+ * 2018-08-25 [Adding SourceLink to your .NET Core Library](https://carlos.mendible.com/2018/08/25/adding-sourcelink-to-your-net-core-library/) by Carlos Mendible
+
 [@cmr0n](https://twitter.com/cmr0n) has many [blog posts tagged with SourceLink](http://blog.ctaggart.com/search/label/SourceLink). Some highlights:
 
   * 2017-03-05 [Enable source link support & Announcing SourceLink 2.0](http://blog.ctaggart.com/2017/03/enable-source-link-support-announcing.html)
