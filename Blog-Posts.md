@@ -3,6 +3,8 @@
 
 [@cmr0n](https://twitter.com/cmr0n) has many [blog posts tagged with SourceLink](http://blog.ctaggart.com/search/label/SourceLink). Some highlights:
 
+  * 2018-06-27 [Newtonsoft.Json enabling Source Link](http://blog.ctaggart.com/2018/06/newtonsoftjson-enabling-source-link.html)
+  * 2018-01-07 [SourceLink joined the .NET Foundation](http://blog.ctaggart.com/2018/01/sourcelink-joined-net-foundation.html)
   * 2017-03-05 [Enable source link support & Announcing SourceLink 2.0](http://blog.ctaggart.com/2017/03/enable-source-link-support-announcing.html)
   * 2015-03-23 [Announcing SourceLink.exe](http://blog.ctaggart.com/2015/03/announcing-sourcelinkexe.html)
   * 2014-11-24 [Introducing SourceLink.SymbolStore](http://blog.ctaggart.com/2014/11/introducing-sourcelinksymbolstore.html)
